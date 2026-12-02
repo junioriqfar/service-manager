@@ -9,8 +9,8 @@ permissions:
   contents: write
 
 jobs:
-  release:
-    name: Build and publish portable ZIP
+  build:
+    name: Build Windows portable ZIP
     runs-on: windows-latest
     defaults:
       run:
@@ -49,9 +49,38 @@ jobs:
         shell: pwsh
         run: ./Build-Release.ps1
 
+      - name: Upload portable artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: service-manager-portable
+          path: dist/*.zip
+          if-no-files-found: error
+
+  trigger-clients:
+    name: Build sm-trigger clients
+    uses: ./.github/workflows/build-trigger.yml
+
+  publish:
+    name: Publish GitHub Release
+    needs: [build, trigger-clients]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download release artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: release-assets
+          merge-multiple: true
+
+      - name: Generate SHA256 checksums
+        shell: bash
+        run: |
+          cd release-assets
+          sha256sum * > SHA256SUMS.txt
+          cat SHA256SUMS.txt
+
       - name: Publish GitHub Release
         uses: softprops/action-gh-release@v2
         with:
-          files: dist/*.zip
+          files: release-assets/*
           draft: false
           prerelease: false

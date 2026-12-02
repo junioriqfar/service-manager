@@ -18,6 +18,31 @@ Hasil:
 Client hanya membutuhkan executable `ssh` (OpenSSH) di `PATH`. Tidak ada dependensi
 runtime lain.
 
+### Artifact GitHub Actions
+
+Workflow `build-trigger.yml` membangun client native untuk:
+
+| Platform | Target | Artifact |
+| --- | --- | --- |
+| Windows x64 | `x86_64-pc-windows-msvc` | `sm-trigger-x86_64-pc-windows-msvc.zip` |
+| Linux x64 | `x86_64-unknown-linux-gnu` | `sm-trigger-x86_64-unknown-linux-gnu.tar.gz` |
+| macOS Apple Silicon | `aarch64-apple-darwin` | `sm-trigger-aarch64-apple-darwin.tar.gz` |
+| macOS Intel | `x86_64-apple-darwin` | `sm-trigger-x86_64-apple-darwin.tar.gz` |
+
+Artifact tersedia di halaman **Actions** untuk setiap push/PR. Pada tag `v*`,
+artifact juga diunggah ke GitHub Release beserta `SHA256SUMS.txt`.
+
+Di macOS/Linux, ekstrak lalu jalankan:
+
+```bash
+tar -xzf sm-trigger-aarch64-apple-darwin.tar.gz
+chmod +x sm-trigger
+./sm-trigger --host 10.255.240.160 --user EGOV22 --all
+```
+
+Binary macOS belum ditandatangani/notarized. Jika Gatekeeper menolak, lihat
+bagian keamanan di bawah atau gunakan build lokal.
+
 ## Penggunaan
 
 ```bash

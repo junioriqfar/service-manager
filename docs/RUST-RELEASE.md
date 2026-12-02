@@ -122,8 +122,12 @@ Tauri mendukung konfigurasi signing melalui environment variable saat `tauri bui
 ### `release.yml` (tag `v*`)
 
 - Test
-- Build portable ZIP
-- Publish GitHub Release dengan file ZIP
+- Build portable ZIP Windows
+- Build `sm-trigger` native untuk Windows x64, Linux x64, macOS Apple Silicon, dan macOS Intel
+- Publish GitHub Release dengan ZIP portable, semua artifact trigger, dan `SHA256SUMS.txt`
+
+Workflow reusable `build-trigger.yml` juga dipakai oleh `rust.yml`; artifact
+trigger tersedia di halaman Actions setiap push/PR.
 
 Contoh rilis:
 

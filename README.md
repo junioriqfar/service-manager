@@ -16,6 +16,7 @@ Aplikasi Windows untuk mengelola **Windows Service** (NSSM, Apache native, Postg
 - UI Bahasa Inggris, tema **light/dark/system**, icon Lucide, file/folder picker, dan context menu klik kanan.
 - Updater `sm-updater`: registry app, trigger SSH dengan allowlist IP/CIDR, cek/update Git, blokir migration, toolchain Composer/npm/pnpm/yarn/Bun/Go/static/custom, service lifecycle, credential helper.
 - Client `sm-trigger` cross-platform (Windows/macOS/Linux) untuk memicu update via SSH tanpa polling.
+- GitHub Actions membangun artifact native `sm-trigger` untuk Windows x64, Linux x64, macOS Apple Silicon, dan macOS Intel. Tag `v*` mengunggah semuanya ke GitHub Release beserta `SHA256SUMS.txt`.
 - GUI tab **Remote** di `sm-gui` untuk trigger via SSH dengan output live (Windows client), mendukung SSH key/agent atau password (DPAPI).
 - Tooltip pada aksi utama dan context menu klik kanan di daftar app Updater: Preview Plan, Run, Check, Test, Log, History, Edit, Delete. Di kolom Actions hanya **Preview Plan** dan **Check** yang selalu tampil; aksi lain ada di menu overflow tiga-titik, dan context menu klik kanan tetap lengkap.
 - Semua modal memakai shell reusable (header/footer fixed, border, hanya body yang scroll), status service/updater tampil sebagai icon + colored badge + tooltip penjelas, dan path lokal memakai input dengan Browse icon-only. Remote path server-side tetap input manual dengan catatan "Server-side path; browse is unavailable".

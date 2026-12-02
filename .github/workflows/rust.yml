@@ -59,3 +59,8 @@ jobs:
           name: service-manager-portable
           path: dist/*.zip
           if-no-files-found: error
+
+  trigger-clients:
+    name: Build sm-trigger clients
+    needs: test
+    uses: ./.github/workflows/build-trigger.yml
