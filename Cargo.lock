@@ -3011,7 +3011,7 @@ checksum = "0c790de23124f9ab44544d7ac05d60440adc586479ce501c1d6d7da3cd8c9cf5"
 
 [[package]]
 name = "sm-config"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "chrono",
  "serde",
@@ -3023,7 +3023,7 @@ dependencies = [
 
 [[package]]
 name = "sm-core"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "serde",
  "serde_json",
@@ -3033,7 +3033,7 @@ dependencies = [
 
 [[package]]
 name = "sm-gui"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "chrono",
  "rfd",
@@ -3054,11 +3054,11 @@ dependencies = [
 
 [[package]]
 name = "sm-trigger"
-version = "0.1.0"
+version = "0.1.1"
 
 [[package]]
 name = "sm-updater"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "chrono",
  "ipnet",
@@ -3075,7 +3075,7 @@ dependencies = [
 
 [[package]]
 name = "sm-win"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "sm-core",
  "tempfile",

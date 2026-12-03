@@ -36,7 +36,8 @@ fn redact_known_prefixes(input: &str) -> String {
         let rest = &input[index..];
         let mut matched = None;
         for prefix in PREFIXES {
-            if rest.len() >= prefix.len() && rest[..prefix.len()].eq_ignore_ascii_case(prefix) {
+            let candidate = rest.get(..prefix.len());
+            if candidate.is_some_and(|candidate| candidate.eq_ignore_ascii_case(prefix)) {
                 matched = Some(prefix.len());
                 break;
             }
@@ -215,5 +216,45 @@ mod tests {
     #[test]
     fn does_not_redact_short_prefixes() {
         assert_eq!(redact_secrets("ghp_short"), "ghp_short");
+    }
+
+    #[test]
+    fn handles_multibyte_prefix_without_panicking() {
+        let text = "│─ Service running; update selesai.";
+        assert_eq!(redact_secrets(text), text);
+    }
+
+    #[test]
+    fn redacts_secrets_in_vite_tree_lines_and_preserves_box_drawing() {
+        let text = "│ ├─ ghp_abcdefghijklmnop12345\n\
+                    │ └─ glpat-abcdefghijklmn\n\
+                    │    sk-abcdefghijklmnop";
+        let redacted = redact_secrets(text);
+        assert!(redacted.contains('│'));
+        assert!(redacted.contains("ghp_[REDACTED]"));
+        assert!(redacted.contains("glpat-[REDACTED]"));
+        assert!(redacted.contains("sk-[REDACTED]"));
+        assert!(!redacted.contains("ghp_abcdefghijklmnop12345"));
+        assert!(!redacted.contains("glpat-abcdefghijklmn"));
+        assert!(!redacted.contains("sk-abcdefghijklmnop"));
+    }
+
+    #[test]
+    fn detects_prefixes_adjacent_to_multibyte_characters() {
+        assert_eq!(redact_secrets("│ghp_abcdefghijklmnop│"), "│ghp_[REDACTED]│");
+        assert_eq!(redact_secrets("│ghp_short│"), "│ghp_short│");
+        assert_eq!(
+            redact_secrets("ééééé glpat-abcdefghijklmn"),
+            "ééééé glpat-[REDACTED]"
+        );
+    }
+
+    #[test]
+    fn ascii_redaction_behavior_is_unchanged() {
+        assert_eq!(redact_secrets("ghp_abcdefghijklmnop"), "ghp_[REDACTED]");
+        assert_eq!(
+            redact_secrets("token=secretvalue user=admin"),
+            "token=[REDACTED] user=admin"
+        );
     }
 }

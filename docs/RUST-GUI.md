@@ -488,7 +488,7 @@ cargo test -p sm-gui
 cargo clippy -p sm-gui --all-targets -- -D warnings
 ```
 
-Test GUI mencakup (total workspace 491 test):
+Test GUI mencakup (total workspace 495 test):
 
 - UI source: regression scan for native `title=` attributes (only `ModalShell`,
   `ConfirmDialog`, `PlanSection`, and `DialogTitle` title props are allowed).

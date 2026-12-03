@@ -654,6 +654,9 @@ protokol credential.
 - Env otomatis: `GCM_CREDENTIAL_STORE=dpapi`, `GCM_INTERACTIVE=never`, `GIT_TERMINAL_PROMPT=0`.
 - Preflight autentikasi sebelum menyentuh working tree.
 - Tidak ada token/password di log atau config; log di-redaksi `sm_core::redact_secrets`.
+- Output build dapat berisi Unicode (mis. box-drawing Vite `│`/`├`/`└`) atau escape ANSI.
+  Redaksi mencocokkan prefix pada batas karakter UTF-8, sehingga log build tidak panic dan
+  karakter non-secret tetap utuh.
 - Command registry dijalankan dengan argumen array; string shell hanya dari field admin.
 - Tidak ada eksekusi kode/command yang dibaca dari repository.
 - Timeout eksplisit: preflight 30 detik, fetch/merge 120 detik, tool default 300 detik.
@@ -682,7 +685,7 @@ control character/non-`.json`, dan tidak ada write ke config aktif. Credential r
 validasi host/username/token, dan redaksi token diuji tanpa menyentuh Credential Manager
 asli. Check-only concurrency diuji dengan barrier dua worker (max=2), serial
 saat max=1, update non-check tetap serial, serta urutan state/history. Total
-workspace: 491 test.
+workspace: 495 test.
 
 ## Task Scheduler / Elevation
 

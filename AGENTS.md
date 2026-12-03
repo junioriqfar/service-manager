@@ -11,7 +11,7 @@ adalah aturan minimum; panduan mendetail tetap wajib dibaca untuk pekerjaan apa 
 - Stack: **Rust workspace + Tauri 2**, frontend **React/TypeScript/Vite/Tailwind/shadCN**.
 - Binary: `sm-gui.exe` (GUI, release tanpa console), `sm-updater.exe` (registry/updater/credential
   helper, console), `sm-trigger.exe` (client SSH cross-platform), `sm-diag.exe` (diagnosa headless).
-- Versi workspace saat ini **0.1.0**. Implementasi PowerShell lama sudah dihapus; jangan
+- Versi workspace saat ini **0.1.1**. Implementasi PowerShell lama sudah dihapus; jangan
   mengembalikannya.
 - Config runtime ada di `data/`, log di `logs/`, backup di `backup/`. Semua file runtime
   **tidak di-commit** (lihat `.gitignore`).
@@ -116,11 +116,11 @@ cargo fmt --all -- --check
 git diff --check
 ```
 
-- Test workspace saat ini: **491 test lulus** (angka ini harus diperbarui jika test berubah).
+- Test workspace saat ini: **495 test lulus** (angka ini harus diperbarui jika test berubah).
 - Test default tidak memerlukan Administrator. Test yang mengubah service Windows hanya untuk
   server uji dan dijalankan manual: `cargo test -p sm-win -- --ignored` sebagai Administrator.
 - `Build-Release.ps1` menjalankan frontend build, cargo release build, menyusun folder portable,
-  dan membuat `dist\ServiceManager-RS-0.1.0.zip` (nama mengikuti versi workspace).
+  dan membuat `dist\ServiceManager-RS-0.1.1.zip` (nama mengikuti versi workspace).
 - Smoke check minimum untuk perubahan updater/CLI: `sm-updater --help`, `sm-trigger --help`,
   `sm-updater app list`, `sm-updater plan --all` (atau config sementara), dan
   `sm-updater run --all --check` hanya pada config uji.

@@ -114,6 +114,11 @@ Pola yang di-redaksi:
 - `password=`, `passwd=`, `token=`, `secret=`, `api_key=`, `apikey=`, `access_token=`.
 - Userinfo URL: `https://user:password@host/...`.
 
+Redaksi berjalan pada batas karakter UTF-8: pencocokan prefix token tidak pernah memotong
+karakter multibyte. Output build dapat berisi karakter box-drawing Vite (`│`, `├`, `└`) atau
+escape ANSI; karakter non-secret tersebut dipertahankan dan tidak memicu panic. Prefix yang
+lebih pendek dari 8 karakter token tetap tidak di-redaksi.
+
 Contoh:
 
 ```

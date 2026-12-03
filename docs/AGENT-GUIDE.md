@@ -1,6 +1,6 @@
 # Panduan Operasional Agent — Service Manager (Rust + Tauri)
 
-**Status dokumen:** 18 November 2026, berdasarkan workspace versi **0.1.0** (commit `c14714e`).
+**Status dokumen:** 3 Desember 2026, berdasarkan workspace versi **0.1.1**.
 **Audiens:** coding agent dan operations agent yang harus memahami, menjalankan, atau mengubah
 Service Manager tanpa konteks sebelumnya.
 **Bahasa:** instruksi dan penjelasan dalam Bahasa Indonesia; nama command, field JSON, status,
@@ -81,7 +81,7 @@ PowerShell lama sudah dihapus dari repo.
 | Auto migration | **Tidak pernah** | `migrationPolicy` selalu `block`. |
 | Auto polling/scheduler | **Tidak ada** | Trigger manual atau SSH. |
 
-Test workspace saat ini: **491 test**. Release portable: **`dist\ServiceManager-RS-0.1.0.zip`**.
+Test workspace saat ini: **495 test**. Release portable: **`dist\ServiceManager-RS-0.1.1.zip`**.
 
 ---
 
@@ -1993,7 +1993,7 @@ cargo fmt --all -- --check
 git diff --check
 ```
 
-Baseline saat dokumen ini dibuat: **491 test** (16 + 38 + 2 + 173 + 8 + 195 + 59). Test GUI
+Baseline saat dokumen ini dibuat: **495 test** (16 + 42 + 2 + 173 + 8 + 195 + 59). Test GUI
 memerlukan `ui/dist`; jalankan frontend build dulu.
 
 Smoke CLI:
@@ -2016,7 +2016,7 @@ runtime nyata.
 .\Build-Release.ps1
 ```
 
-Output: `dist\ServiceManager-RS-0.1.0\` dan `dist\ServiceManager-RS-0.1.0.zip`.
+Output: `dist\ServiceManager-RS-0.1.1\` dan `dist\ServiceManager-RS-0.1.1.zip`.
 
 Isi portable (setelah perubahan dokumen ini):
 
@@ -2035,7 +2035,7 @@ Isi portable (setelah perubahan dokumen ini):
 
 - [ ] `cargo fmt --all -- --check`
 - [ ] `cargo clippy --workspace --all-targets -- -D warnings`
-- [ ] `cargo test --workspace` (491 atau angka terbaru)
+- [ ] `cargo test --workspace` (495 atau angka terbaru)
 - [ ] `git diff --check`
 - [ ] `Build-Release.ps1` sukses; ZIP berisi `AGENTS.md` + `docs/AGENT-GUIDE.md`
 - [ ] `sm-gui.exe` release terbuka, Services/Updater/Settings/Remote berfungsi
@@ -2053,7 +2053,7 @@ Isi portable (setelah perubahan dokumen ini):
 Sebelum menyerahkan pekerjaan:
 
 1. **Ringkas perubahan** dan file yang disentuh; bedakan dokumentasi vs kode vs config.
-2. **Status test**: `cargo test --workspace` (491/angka terbaru), clippy, fmt, `git diff --check`.
+2. **Status test**: `cargo test --workspace` (495/angka terbaru), clippy, fmt, `git diff --check`.
 3. **Runtime aman**: tidak ada perubahan `data/*.json`, history, log, backup, atau `dist/`.
 4. **Secret**: grep diff untuk token/password (`git diff | Select-String ...`); tidak ada
    plaintext.

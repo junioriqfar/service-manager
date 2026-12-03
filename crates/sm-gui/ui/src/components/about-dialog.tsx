@@ -26,7 +26,7 @@ export function AboutDialog({ open, paths, onOpenChange }: AboutDialogProps) {
       open={open}
       onOpenChange={onOpenChange}
       title="About Service Manager"
-      description="Service Manager Rust version 0.1.0"
+      description="Service Manager Rust version 0.1.1"
       icon={<Info className="h-5 w-5 text-primary" />}
       maxWidthClass="sm:max-w-lg"
       footer={

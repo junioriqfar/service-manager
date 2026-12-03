@@ -22,7 +22,7 @@ Panduan build, packaging, CI, dan deployment untuk workspace Rust di root reposi
 Output:
 
 ```
-dist\ServiceManager-RS-0.1.0\
+dist\ServiceManager-RS-0.1.1\
 ├─ sm-gui.exe
 ├─ sm-updater.exe
 ├─ sm-trigger.exe
@@ -42,7 +42,7 @@ dist\ServiceManager-RS-0.1.0\
 ├─ README.md
 ├─ AGENTS.md
 └─ docs\*.md (termasuk AGENT-GUIDE.md)
-dist\ServiceManager-RS-0.1.0.zip
+dist\ServiceManager-RS-0.1.1.zip
 ```
 
 Langkah manual yang sama:
@@ -132,8 +132,8 @@ trigger tersedia di halaman Actions setiap push/PR.
 Contoh rilis:
 
 ```powershell
-git tag v0.1.0
-git push origin v0.1.0
+git tag v0.1.1
+git push origin v0.1.1
 ```
 
 ## Deployment
